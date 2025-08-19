@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="app.controllers.MenuController">
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <Button fx:id="btnAddVerbs" text="Agregar Verbos"/>
+    <Button text="Importar desde Excel" fx:id="btnImportExcel" />
+    <Button fx:id="btnAdminVerbs" text="Administrar Verbos" onAction="#abrirAdministradorVerbos"/>
+    <Button fx:id="btnPlay" text="Jugar" onAction="#abrirMenuJuegos"/>
+    <Button fx:id="btnExit" text="Salir"/>
+</VBox>
+

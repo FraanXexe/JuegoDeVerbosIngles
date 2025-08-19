@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="app.controllers.AddVerbsController"
+      spacing="10" alignment="CENTER" style="-fx-padding: 20;">
+
+    <Label text="Agregar Nuevo Verbo" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+
+    <!-- Infinitivo -->
+    <TextField fx:id="txtInfinitive" promptText="Infinitivo (accept)" />
+    <!-- Pasado simple -->
+    <TextField fx:id="txtSimplePast" promptText="Pasado simple (accepted)" />
+    <!-- Participio -->
+    <TextField fx:id="txtPastParticiple" promptText="Participio (accepted)" />
+    <!-- Español -->
+    <TextField fx:id="txtSpanish" promptText="Español (aceptar)" />
+
+    <!-- Pronunciaciones -->
+    <TextField fx:id="txtPronInfinitive" promptText="Pronunciación Infinitivo (aksept)" />
+    <TextField fx:id="txtPronSimplePast" promptText="Pronunciación Pasado Simple (akseptid)" />
+    <TextField fx:id="txtPronPastParticiple" promptText="Pronunciación Participio (akseptid)" />
+
+    <!-- Botones -->
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Guardar" onAction="#guardarVerbo" />
+        <Button text="Volver" onAction="#volverMenu" />
+    </HBox>
+</VBox>

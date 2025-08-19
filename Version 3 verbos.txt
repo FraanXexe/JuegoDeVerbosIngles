@@ -1,0 +1,275 @@
+Dim verbosCompletados As Long
+
+Private Sub Worksheet_Change(ByVal Target As Range)
+    Dim hoja As Worksheet
+    Set hoja = Me
+    
+    ' --- Validar modo inglés ? español ---
+    If hoja.Range("Z3").Value = "modo_iesp" Then
+        If Not Intersect(Target, hoja.Range("G2")) Is Nothing Then
+            Dim filaVerbo As Long
+            filaVerbo = hoja.Range("Z1").Value
+            If filaVerbo = 0 Then Exit Sub
+
+            Dim correcta As String
+            correcta = LCase(hoja.Cells(filaVerbo, 4).Value) ' traducción en español
+            Dim respuesta As String
+            respuesta = LCase(hoja.Range("G2").Value)
+
+            hoja.Range("G2").Interior.ColorIndex = 0
+
+            If respuesta = correcta Then
+                hoja.Range("G2").Interior.Color = vbGreen
+                hoja.Range("H5").Value = "?"
+                verbosCompletados = verbosCompletados + 1
+                hoja.Range("K1").Value = "Verbos completados: " & verbosCompletados
+                Application.EnableEvents = False
+                Application.Wait Now + TimeValue("0:00:01")
+                Call MostrarVerbo_InglesAEspanol
+                Application.EnableEvents = True
+            Else
+                hoja.Range("G2").Interior.Color = RGB(255, 180, 180)
+                hoja.Range("H5").Value = "?"
+            End If
+        End If
+        Exit Sub
+    End If
+
+    ' --- Código original (modo normal de inglés) ---
+    If Intersect(Target, hoja.Range("G2:I2")) Is Nothing Then Exit Sub
+    Dim fila As Long
+    fila = hoja.Range("Z1").Value
+    If fila = 0 Then Exit Sub
+    Application.EnableEvents = False
+    If hoja.Range("Z2").Value = "pendiente" Then
+        hoja.Range("G4:I5").ClearContents
+        hoja.Range("Z2").ClearContents
+    End If
+
+    Dim infi$, past$, parti$
+    infi = LCase(hoja.Cells(fila, 1).Value)
+    past = LCase(hoja.Cells(fila, 2).Value)
+    parti = LCase(hoja.Cells(fila, 3).Value)
+
+    Dim uInfi$, uPast$, uParti$
+    uInfi = LCase(hoja.Range("G2").Value)
+    uPast = LCase(hoja.Range("H2").Value)
+    uParti = LCase(hoja.Range("I2").Value)
+
+    Dim countFormas As Integer
+    If infi = past And past = parti Then
+        countFormas = 1
+    ElseIf past = parti Then
+        countFormas = 2
+    Else
+        countFormas = 3
+    End If
+
+    Dim okInfi As Boolean, okPast As Boolean, okParti As Boolean
+    okInfi = (uInfi = infi)
+    okPast = (uPast = past)
+    okParti = (uParti = parti)
+
+    hoja.Range("G2:I2").Interior.ColorIndex = 0
+    If countFormas >= 1 Then hoja.Range("G2").Interior.Color = IIf(okInfi, vbGreen, RGB(255, 180, 180))
+    If countFormas >= 2 Then hoja.Range("H2").Interior.Color = IIf(okPast, vbGreen, RGB(255, 180, 180))
+    If countFormas = 3 Then hoja.Range("I2").Interior.Color = IIf(okParti, vbGreen, RGB(255, 180, 180))
+
+    If okInfi Then
+        hoja.Range("G4").Value = hoja.Cells(fila, 1).Value
+        hoja.Range("G5").Value = hoja.Cells(fila, 15).Value
+    End If
+    If okPast Then
+        hoja.Range("H4").Value = hoja.Cells(fila, 2).Value
+        hoja.Range("H5").Value = hoja.Cells(fila, 16).Value
+    End If
+    If okParti Then
+        hoja.Range("I4").Value = hoja.Cells(fila, 3).Value
+        hoja.Range("I5").Value = hoja.Cells(fila, 17).Value
+    End If
+
+    Dim todoOk As Boolean
+    If countFormas = 1 Then
+        todoOk = okInfi
+    ElseIf countFormas = 2 Then
+        todoOk = okInfi And okPast
+    Else
+        todoOk = okInfi And okPast And okParti
+    End If
+
+    If todoOk Then
+        verbosCompletados = verbosCompletados + 1
+        hoja.Range("K1").Value = "Verbos completados: " & verbosCompletados
+        hoja.Range("G2:I2").ClearContents
+        hoja.Range("G2:I2").Interior.ColorIndex = 0
+        hoja.Range("Z2").Value = "pendiente"
+        Call MostrarSiguienteVerbo
+    End If
+    Application.EnableEvents = True
+End Sub
+
+Sub MostrarSiguienteVerbo()
+    Dim hoja As Worksheet
+    Set hoja = ActiveSheet
+
+    hoja.Range("Z3").ClearContents ' Salir del modo inglés ? español
+
+    If hoja.Range("Y2").Value <> "" Then
+        Dim listaUsados As String
+        listaUsados = hoja.Range("Y3").Value
+        Dim rango As String
+        rango = hoja.Range("Y2").Value
+        Dim inicioRango As Long, finRango As Long
+        inicioRango = CLng(Split(rango, ":")(0))
+        finRango = CLng(Split(rango, ":")(1))
+        Dim fila As Long, intentos As Long
+        intentos = 0
+
+        Do
+            Randomize
+            fila = Int((finRango - inicioRango + 1) * Rnd + inicioRango)
+            intentos = intentos + 1
+            If intentos > 1000 Then
+                Dim totalVerbos As Long
+                totalVerbos = finRango - inicioRango + 1
+                If listaUsados <> "" Then
+                    Dim cantidadUsados As Long
+                    cantidadUsados = UBound(Split(listaUsados, ",")) + 1
+                    If cantidadUsados >= totalVerbos Then
+                        MsgBox "¡Felicidades! Has completado todos los " & totalVerbos & " verbos sin repetir ninguno."
+                        Call Terminar100
+                        Exit Sub
+                    End If
+                End If
+                MsgBox "Error: No se pudo encontrar más verbos. Reiniciando..."
+                Call Terminar100
+                Exit Sub
+            End If
+        Loop While InStr("," & listaUsados & ",", "," & fila & ",") > 0
+
+        If listaUsados = "" Then
+            listaUsados = CStr(fila)
+        Else
+            listaUsados = listaUsados & "," & CStr(fila)
+        End If
+        hoja.Range("Y3").Value = listaUsados
+    Else
+        Dim inicioNormal As Long, finNormal As Long
+        inicioNormal = 2
+        finNormal = hoja.Cells(Rows.Count, 1).End(xlUp).row
+        Randomize
+        fila = Int((finNormal - inicioNormal + 1) * Rnd + inicioNormal)
+    End If
+
+    hoja.Range("Z1").Value = fila
+    hoja.Range("F2").Value = hoja.Cells(fila, 4).Value
+    hoja.Range("G2:I2").ClearContents
+    hoja.Range("G2").Select
+End Sub
+
+Sub Ultimos100()
+    Dim hoja As Worksheet
+    Set hoja = ActiveSheet
+
+    Dim ultimaFila As Long
+    ultimaFila = hoja.Cells(Rows.Count, 1).End(xlUp).row
+    Dim filaInicio As Long
+    filaInicio = ultimaFila - 99
+    If filaInicio < 2 Then filaInicio = 2
+    hoja.Range("Y2").Value = filaInicio & ":" & ultimaFila
+    hoja.Range("Y3").Value = ""
+    verbosCompletados = 0
+    hoja.Range("K1").Value = "Verbos completados: 0"
+    MsgBox "Modo últimos 100 verbos activado (sin repeticiones)"
+    Call MostrarSiguienteVerbo
+End Sub
+
+Sub Terminar100()
+    Dim hoja As Worksheet
+    Set hoja = ActiveSheet
+    hoja.Range("Y2").ClearContents
+    hoja.Range("Y3").ClearContents
+    hoja.Range("G2:I2").ClearContents
+    hoja.Range("G4:I5").ClearContents
+    hoja.Range("F2").ClearContents
+    hoja.Range("Z1").ClearContents
+    hoja.Range("Z3").ClearContents
+    verbosCompletados = 0
+    hoja.Range("K1").Value = "Verbos completados: 0"
+    MsgBox "Modo últimos 100 terminado"
+End Sub
+
+Sub JuegoInglesAEspanol()
+    Dim hoja As Worksheet
+    Set hoja = ActiveSheet
+    hoja.Range("Y2").ClearContents
+    hoja.Range("Y3").ClearContents
+    hoja.Range("Z3").Value = "modo_iesp"
+    verbosCompletados = 0
+    hoja.Range("K1").Value = "Verbos completados: 0"
+    Call MostrarVerbo_InglesAEspanol
+End Sub
+
+Sub Juego100_InglesAEspanol()
+    Dim hoja As Worksheet
+    Set hoja = ActiveSheet
+    Dim ultimaFila As Long
+    ultimaFila = hoja.Cells(Rows.Count, 1).End(xlUp).row
+    Dim filaInicio As Long
+    filaInicio = ultimaFila - 99
+    If filaInicio < 2 Then filaInicio = 2
+    hoja.Range("Y2").Value = filaInicio & ":" & ultimaFila
+    hoja.Range("Y3").Value = ""
+    hoja.Range("Z3").Value = "modo_iesp"
+    verbosCompletados = 0
+    hoja.Range("K1").Value = "Verbos completados: 0"
+    MsgBox "Modo inglés ? español activado (últimos 100 verbos)"
+    Call MostrarVerbo_InglesAEspanol
+End Sub
+
+Sub MostrarVerbo_InglesAEspanol()
+    Dim hoja As Worksheet
+    Set hoja = ActiveSheet
+    Dim fila As Long
+    Dim inicioRango As Long, finRango As Long
+
+    If hoja.Range("Y2").Value <> "" Then
+        Dim rango As String
+        rango = hoja.Range("Y2").Value
+        inicioRango = CLng(Split(rango, ":")(0))
+        finRango = CLng(Split(rango, ":")(1))
+        Dim listaUsados As String
+        listaUsados = hoja.Range("Y3").Value
+        Dim intentos As Long
+        intentos = 0
+
+        Do
+            Randomize
+            fila = Int((finRango - inicioRango + 1) * Rnd + inicioRango)
+            intentos = intentos + 1
+            If intentos > 1000 Then
+                MsgBox "Completaste todos los verbos.", vbInformation
+                Exit Sub
+            End If
+        Loop While InStr("," & listaUsados & ",", "," & fila & ",") > 0
+
+        If listaUsados = "" Then
+            listaUsados = CStr(fila)
+        Else
+            listaUsados = listaUsados & "," & CStr(fila)
+        End If
+        hoja.Range("Y3").Value = listaUsados
+    Else
+        inicioRango = 2
+        finRango = hoja.Cells(Rows.Count, 1).End(xlUp).row
+        Randomize
+        fila = Int((finRango - inicioRango + 1) * Rnd + inicioRango)
+    End If
+
+    hoja.Range("Z1").Value = fila
+    hoja.Range("F2").Value = hoja.Cells(fila, 1).Value ' verbo en inglés
+    hoja.Range("G2").ClearContents
+    hoja.Range("G4:I5").ClearContents
+    hoja.Range("G2").Select
+End Sub
+

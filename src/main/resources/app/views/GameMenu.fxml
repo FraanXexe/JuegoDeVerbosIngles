@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="app.controllers.GameMenuController">
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <Button text="Juego de verbos al azar" onAction="#abrirJuegoVerbosAzar"/>
+    <Button fx:id="btnLast100Game" text="Juego de los últimos 100"/>
+    <Button fx:id="btnEnglishToSpanish" text="Juego de Inglés a Español"/>
+    <Button fx:id="btnBack" text="Volver al Menú"/>
+</VBox>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="app.controllers.VerbsManagerController">
+
+    <center>
+        <TableView fx:id="verbsTable">
+            <columns>
+                <TableColumn fx:id="colInfinitive" text="Infinitive" prefWidth="100"/>
+                <TableColumn fx:id="colSimplePast" text="Simple Past" prefWidth="100"/>
+                <TableColumn fx:id="colPastParticiple" text="Past Participle" prefWidth="100"/>
+                <TableColumn fx:id="colSpanish" text="Spanish" prefWidth="100"/>
+                <TableColumn fx:id="colPronInf" text="Pron. Infinitive" prefWidth="120"/>
+                <TableColumn fx:id="colPronPast" text="Pron. Simple Past" prefWidth="120"/>
+                <TableColumn fx:id="colPronPart" text="Pron. Past Participle" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER" style="-fx-padding: 10;">
+            <Button text="Editar" onAction="#editVerb"/>
+            <Button text="Eliminar" onAction="#deleteVerb"/>
+        </HBox>
+    </bottom>
+</BorderPane>
