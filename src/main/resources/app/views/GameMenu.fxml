@@ -12,7 +12,6 @@
     </padding>
 
     <Button text="Juego de verbos al azar" onAction="#abrirJuegoVerbosAzar"/>
-    <Button fx:id="btnLast100Game" text="Juego de los últimos 100"/>
-    <Button fx:id="btnEnglishToSpanish" text="Juego de Inglés a Español"/>
+    <Button fx:id="btnEnglishToSpanish" text="Juego de Inglés a Español" onAction="#abrirJuegoInglesEspanol"/>
     <Button fx:id="btnBack" text="Volver al Menú"/>
 </VBox>

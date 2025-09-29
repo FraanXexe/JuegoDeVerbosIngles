@@ -19,6 +19,9 @@
         <Label text="Verbos a jugar:" />
         <TextField fx:id="tfVerbosAJugar" promptText="Cantidad" prefWidth="80" />
         <Button fx:id="btnAceptarVerbos" text="Aceptar" />
+        <!-- NUEVO BOTÓN para rango de verbos -->
+        <Button fx:id="btnRangoVerbos" text="Rango de verbos"
+                style="-fx-background-color: #ff9800; -fx-text-fill: white; -fx-font-weight: bold;" />
     </HBox>
 
     <!-- Tabla principal de verbos -->

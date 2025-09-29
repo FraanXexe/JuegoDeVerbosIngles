@@ -1,4 +1,325 @@
-infinitive,simplePast,pastParticiple,spanish,pronInfinitive,pronSimplePast,pronPastParticiple
-achieve,achieved,achieved,lograr,a-chiv,a-chivt,x
-add,added,added,aÃ±adir,ad,a-ded,x
-admire,admired,admired,admirar,ad-mai-er,ad-mai-erd,x
+infinitive,simplePast,pastParticiple,spanish,pro1,pro2,pro3
+accept,accepted,accepted,aceptar,ak-sept  ,ak-sep-ted  ,x
+achieve,achieved,achieved,lograr,a-chiv  ,a-chivt  ,x
+add,added,added,anadir,ad  ,a-ded  ,x
+admire,admired,admired,admirar,ad-mai-er  ,ad-mai-erd  ,x
+admit,admitted,admitted,admitir,ad-mit  ,ad-mi-ted  ,x
+advise,advised,advised,aconsejar,ad-vais  ,ad-vaist  ,x
+afford,afforded,afforded,permitirse,a-for-d  ,a-for-ded  ,x
+agree,agreed,agreed,estar de acuerdo,a-gri  ,a-grid  ,x
+aim,aimed,aimed,apuntar,eim  ,eimd  ,x
+allow,allowed,allowed,permitir,a-lau  ,a-laud  ,x
+answer,answered,answered,responder,an-ser  ,an-serd  ,x
+appear,appeared,appeared,aparecer,a-pir  ,a-pird  ,x
+apply,applied,applied,aplicar,a-plai  ,a-plaid  ,x
+appreciate,appreciated,appreciated,apreciar,a-pri-shieit  ,a-pri-shiei-ted  ,x
+approve,approved,approved,aprobar,a-pruv  ,a-pruvd  ,x
+argue,argued,argued,discutir,ar-giu  ,ar-giud  ,x
+arise,arose,arisen,surgir,a-raiz  ,a-rouz  ,a-rai-zn  
+arrange,arranged,arranged,organizar,a-reinch  ,a-reinchd  ,x
+arrive,arrived,arrived,llegar,a-raiv  ,a-raivd  ,x
+ask,asked,asked,preguntar,ask  ,askt  ,x
+attack,attacked,attacked,atacar,a-tak  ,a-takt  ,x
+avoid,avoided,avoided,evitar,a-void  ,a-voided  ,x
+awake,awoke,awoken,despertar,a-weik  ,a-wouk  ,a-wou-kn  
+bake,baked,baked,hornear,beik  ,beikt  ,x
+be,was were,been,ser / estar,bi  ,waz wer  ,bin  
+bear,bore,borne,soportar,ber  ,bor  ,born
+beat,beat,beaten,golpear,bit  ,bit  ,bi-tn  
+become,became,become,convertirse en,bi-kum  ,bi-keim  ,bi-kum  
+begin,began,begun,comenzar,bi-gin  ,bi-gan  ,bi-gun  
+believe,believed,believed,creer,bi-liv  ,bi-livd  ,x
+belong,belonged,belonged,pertenecer,bi-long  ,bi-longd  ,x
+bend,bent,bent,doblar,bend  ,bent  ,x
+bet,bet,bet,apostar,bet  ,,x
+bind,bound,bound,atar,baind  ,baund  ,x
+bite,bit,bitten,morder,bait  ,bit  ,bi-tn  
+bleed,bled,bled,sangrar,blid  ,bled  ,x
+blow,blew,blown,soplar,blou,blu  ,bloun  
+boil,boiled,boiled,hervir,boil  ,boild  ,x
+borrow,borrowed,borrowed,pedir prestado,bo-ro  ,bo-roud  ,x
+break,broke,broken,romper,breik  ,brouk  ,brou-kn  
+breed,bred,bred,criar,brid  ,bred  ,x
+bring,brought,brought,traer,bring  ,brot  ,x
+broadcast,broadcast,broadcast,transmitir,brod-kast  ,,x
+build,built,built,construir,bild  ,bilt  ,x
+burn,burned,burned,quemar,bern  ,bernd  ,x
+burst,burst,burst,estallar,berst  ,,x
+buy,bought,bought,comprar,bai  ,bot  ,x
+calculate,calculated,calculated,calcular,kal-kiuleit  ,kal-kiu-lei-ted  ,x
+call,called,called,llamar,kol  ,kold  ,x
+can,could,been able to,poder,kan  ,kud  ,bin ei-bol tu  
+care,cared,cared,cuidar,ker  ,kerd  ,x
+carry,carried,carried,llevar,ka-ri  ,ka-rid  ,x
+catch,caught,caught,atrapar,kach  ,kot  ,x
+cause,caused,caused,causar,koz  ,kozd  ,x
+change,changed,changed,cambiar,cheinch  ,cheindjd  ,x
+charge,charged,charged,cargar,charg  ,chardjd  ,x
+check,checked,checked,comprobar,chek  ,chekt  ,x
+choose,chose,chosen,elegir,chuz  ,chooz  ,cho-zn  
+claim,claimed,claimed,reclamar,kleim  ,kleimd  ,x
+clean,cleaned,cleaned,limpiar,klin  ,klind  ,x
+climb,climbed,climbed,escalar,klaimb  ,klaimd  ,x
+close,closed,closed,cerrar,klos  ,klozd  ,x
+come,came,come,venir,kom  ,keim  ,kom  
+commit,committed,committed,cometer,ko-mit  ,ko-mi-ted  ,x
+communicate,communicated,communicated,comunicar,ko-miu-ni-keit  ,ko-miu-ni-kei-ted  ,x
+compare,compared,compared,comparar,kom-per  ,kom-perd  ,x
+compete,competed,competed,competir,kom-pit  ,kom-pi-ted  ,x
+complain,complained,complained,quejarse,kom-plein  ,kom-plein-d  ,x
+complete,completed,completed,completar,kom-plit  ,kom-plitid  ,x
+concern,concerned,concerned,preocupar,kon-sern  ,kon-sernd  ,x
+confirm,confirmed,confirmed,confirmar,kon-firm  ,kon-firmd  ,x
+connect,connected,connected,conectar,ko-nect  ,ko-nek-ted  ,x
+consider,considered,considered,considerar,kon-si-der  ,kon-si-derd  ,x
+consist,consisted,consisted,consistir,kon-sist  ,kon-sis-ted  ,x
+contain,contained,contained,contener,kon-tein  ,kon-teind  ,x
+continue,continued,continued,continuar,kon-ti-niu  ,kon-tin-iud  ,x
+contribute,contributed,contributed,contribuir,kon-tri-biut  ,kon-tri-biutid  ,x
+control,controlled,controlled,controlar,kon-trol  ,kon-trold  ,x
+cook,cooked,cooked,cocinar,kuk  ,kukt  ,x
+copy,copied,copied,copiar,ko-pi  ,ko-pid  ,x
+correct,corrected,corrected,corregir,ko-rekt  ,ko-rek-tid  ,x
+cost,cost,cost,costar,kost  ,,x
+count,counted,counted,contar,kaunt  ,kaun-tid  ,x
+cover,covered,covered,cubrir,ko-ver  ,ko-verd  ,x
+create,created,created,crear,kri-eit  ,kri-ei-ted  ,x
+cry,cried,cried,llorar,krai  ,kraid  ,x
+cut,cut,cut,cortar,kot  ,,x
+dance,danced,danced,bailar,dans  ,danst  ,x
+deal,dealt,dealt,tratar,dil  ,delt  ,x
+decide,decided,decided,decidir,di-said  ,di-sai-ded  ,x
+declare,declared,declared,declarar,de-kler  ,de-klerd  ,x
+decrease,decreased,decreased,disminuir,di-kris  ,di-kriist  ,x
+define,defined,defined,definir,di-fain  ,di-faind  ,x
+deliver,delivered,delivered,entregar,de-li-ver  ,de-li-vered  ,x
+demand,demanded,demanded,exigir,di-mand  ,di-mand-ded  ,x
+deny,denied,denied,negar,di-nai  ,di-naid  ,x
+depend,depended,depended,depender,di-pend  ,di-pen-ded  ,x
+describe,described,described,describir,des-kraib  ,des-kraibd  ,x
+design,designed,designed,disenar,di-zain  ,di-zain-d  ,x
+destroy,destroyed,destroyed,destruir,des-troi  ,des-troid  ,x
+develop,developed,developed,desarrollar,di-ve-lop  ,di-ve-lopd  ,x
+die,died,died,morir,dai  ,daid  ,x
+differ,differed,differed,diferir,di-fer  ,di-ferd  ,x
+dig,dug,dug,cavar,dig  ,dag  ,x
+disagree,disagreed,disagreed,estar en desacuerdo,di-sa-gri  ,di-sa-grid  ,x
+discover,discovered,discovered,descubrir,dis-ko-ver  ,dis-ko-vered  ,x
+discuss,discussed,discussed,debatir,dis-kus  ,dis-kust  ,x
+display,displayed,displayed,mostrar,dis-plei  ,dis-pleid  ,x
+divide,divided,divided,dividir,di-vaid  ,di-vai-ded  ,x
+do,did,done,hacer,du  ,did  ,don  
+download,downloaded,downloaded,descargar,daun-load  ,daun-lo-ded  ,x
+draw,drew,drawn,dibujar,dro  ,dru  ,dron  
+dream,dreamed,dreamed,sonar,drim  ,drimd  ,x
+drink,drank,drunk,beber,drink  ,drank  ,drunk  
+drive,drove,driven,conducir,draiv  ,drouv  ,dri-vn  
+drop,dropped,dropped,dejar caer,drop  ,dropt  ,x
+earn,earned,earned,ganar,ern  ,ernd  ,x
+eat,ate,eaten,comer,it  ,eit,i-ten  
+edit,edited,edited,editar,e-dit  ,e-di-ted  ,x
+educate,educated,educated,educar,e-du-keit  ,e-du-kei-ted  ,x
+enable,enabled,enabled,habilitar,e-nei-bl  ,e-nei-bld  ,x
+encourage,encouraged,encouraged,animar,en-kur-ich  ,en-kur-ijd  ,x
+end,ended,ended,terminar,end  ,end-ded  ,x
+enjoy,enjoyed,enjoyed,disfrutar,en-yoj  ,en-yoid  ,x
+enter,entered,entered,entrar,en-ter  ,en-terd  ,x
+establish,established,established,establecer,es-tab-lish  ,es-tab-lisht  ,x
+estimate,estimated,estimated,estimar,es-ti-mesh  ,es-ti-mei-ted  ,x
+evaluate,evaluated,evaluated,evaluar,e-va-lu-eit  ,e-va-lu-ei-ted  ,x
+examine,examined,examined,examinar,ig-za-min  ,ig-za-mind  ,x
+exist,existed,existed,existir,eg-zist  ,eg-zis-ted  ,x
+expand,expanded,expanded,expandir,eks-pend  ,eks-pend-ded  ,x
+expect,expected,expected,esperar,eks-pekt  ,eks-pekted  ,x
+experience,experienced,experienced,experiencia,eks-pi-riens  ,eks-pi-riensd  ,x
+explain,explained,explained,explicar,eks-plein  ,eks-pleind  ,x
+explore,explored,explored,explorar,eks-plor  ,eks-plord  ,x
+express,expressed,expressed,expresar,eks-pres  ,eks-prest  ,x
+extend,extended,extended,extender,eks-tend  ,eks-tend-ded  ,x
+face,faced,faced,enfrentar,feis  ,feist  ,x
+fail,failed,failed,fallar,feol  ,feold,x
+fall,fell,fallen,caer,fol  ,fel  ,fo-ln  
+fasten,fastened,fastened,abrochar/sujetar,fa-sen  ,fa-send  ,x
+fear,feared,feared,temer,fir  ,fird  ,x
+feed,fed,fed,alimentar,fid  ,fed  ,x
+feel,felt,felt,sentir,fiol,felt,x
+fight,fought,fought,luchar,fayt,foot,x
+fill,filled,filled,llenar,fel,feld,x
+find,found,found,encontrar,faind,faund,x
+finish,finished,finished,terminar,fi-nish  ,fi-nisht  ,x
+fit,fit,fit,encajar,fet,,x
+fix,fixed,fixed,arreglar,fiks  ,fikst  ,x
+fly,flew,flown,volar,flai  ,flu  ,flown
+focus,focused,focused,enfocar,fou-kes  ,fou-kest  ,x
+fold,folded,folded,doblar,fold  ,fol-ded  ,x
+follow,followed,followed,seguir,fa-lou  ,fa-loud  ,x
+forbid,forbade,forbidden,prohibir,for-bid  ,for-beid  ,for-bi-den
+force,forced,forced,forzar,fors  ,forst  ,x
+forecast,forecast,forecast,pronosticar,for-kast  ,,x
+forget,forgot,forgotten,olvidar,for-get  ,for-gat  ,for-gaa-ren
+forgive,forgave,forgiven,perdonar,for-giv  ,for-geiv  ,for-gi-ven
+form,formed,formed,formar,form  ,formd  ,x
+freeze,froze,frozen,congelar,friiz  ,frouz  ,frouz-n
+gain,gained,gained,ganar,gein  ,geind  ,x
+generate,generated,generated,generar,ye-ne-reit  ,ye-ne-rei-ted  ,x
+get,got,gotten,obtener,get  ,got  ,ga-ren
+give,gave,given,dar,giv  ,geiv  ,given
+go,went,gone,ir,go  ,went  ,gon
+govern,governed,governed,gobernar,go-vern  ,go-vernd  ,x
+graduate,graduated,graduated,graduarse,gra-diu-eit  ,gra-diu-ei-ted  ,x
+grant,granted,granted,conceder,grant  ,grant-ed  ,x
+greet,greeted,greeted,saludar,griit  ,grii-ted  ,x
+grow,grew,grown,crecer,grow,gruu,grown
+guess,guessed,guessed,adivinar,ges  ,gest  ,x
+handle,handled,handled,manejar,han-del  ,han-dold  ,x
+hang,hung,hung,colgar,jeng,jong,x
+happen,happened,happened,suceder,ja-pen  ,ha-pen-d  ,x
+hate,hated,hated,odiar,jeit  ,jei-ted  ,x
+have,had,had,tener,jav  ,jad  ,x
+hear,heard,heard,oir,jir  ,jerd  ,x
+help,helped,helped,ayudar,jelp  ,jelpt  ,x
+hide,hid,hidden,esconder,jaid  ,jid  ,jiden
+hit,hit,hit,golpear,jit  ,,x
+hold,held,held,sostener,jold  ,jeld  ,x
+hope,hoped,hoped,esperar,joup  ,joup-t  ,x
+hurt,hurt,hurt,herir,jert  ,,x
+identify,identified,identified,identificar,ai-den-ti-fai  ,ai-den-ti-faid  ,x
+ignore,ignored,ignored,ignorar,ig-nor  ,ig-nord  ,x
+imagine,imagined,imagined,imaginar,i-ma-yin  ,i-ma-yind  ,x
+improve,improved,improved,mejorar,im-pruv  ,im-pruvd  ,x
+include,included,included,incluir,in-klud  ,in-klu-ded  ,x
+increase,increased,increased,aumentar,in-kriis  ,in-kriist  ,x
+indicate,indicated,indicated,indicar,in-di-keit  ,in-di-kei-ted  ,x
+influence,influenced,influenced,influir,in-fluens  ,in-fluensd  ,x
+inform,informed,informed,informar,in-form  ,in-formd  ,x
+insist,insisted,insisted,insistir,in-sist  ,in-sis-ted  ,x
+install,installed,installed,instalar,in-stol  ,in-stald  ,x
+intend,intended,intended,pretender,in-tend  ,in-ten-ded  ,x
+introduce,introduced,introduced,introducir,in-tro-diuz  ,in-tro-diust  ,x
+invest,invested,invested,invertir,in-vest  ,in-vested  ,x
+investigate,investigated,investigated,investigar,in-ves-ti-geit  ,in-ves-ti-gei-ted  ,x
+invite,invited,invited,invitar,in-vait  ,in-vai-ted  ,x
+involve,involved,involved,involucrar,in-volv  ,in-volvd  ,x
+join,joined,joined,unirse,yoin  ,yoind  ,x
+jump,jumped,jumped,saltar,yomp  ,yompt  ,x
+keep,kept,kept,mantener,kiip  ,kept  ,x
+kick,kicked,kicked,patear,kik  ,kikt  ,x
+kill,killed,killed,matar,kil  ,kild  ,x
+kiss,kissed,kissed,besar,kis  ,kist  ,x
+know,knew,known,saber,nou  ,niu  ,x
+laugh,laughed,laughed,reir,laf  ,laft  ,x
+lay,laid,laid,poner,lei  ,leid  ,x
+lead,led,led,liderar,liid  ,led  ,x
+learn,learned,learned,aprender,lern  ,lernd  ,x
+leave,left,left,dejar / salir,liv  ,left  ,x
+lend,lent,lent,prestar,lend  ,lent  ,x
+let,let,let,permitir / dejar,let  ,let  ,x
+lie,lay,lain,tumbarse,lai  ,lei  ,x
+like,liked,liked,gustar,laik  ,laikt  ,x
+limit,limited,limited,limitar,li-mit  ,li-mi-ted  ,x
+listen,listened,listened,escuchar,li-sen  ,li-sen-d  ,x
+live,lived,lived,vivir,liv  ,livd  ,x
+look,looked,looked,mirar,luk  ,lukt  ,x
+lose,lost,lost,perder,luuz  ,lust  ,x
+love,loved,loved,amar,lov  ,lovd  ,x
+maintain,maintained,maintained,mantener,mein-tein  ,mein-teind  ,x
+make,made,made,hacer,meik  ,meid  ,x
+manage,managed,managed,gestionar,ma-na-y  ,ma-najd  ,x
+matter,mattered,mattered,importar,ma-ter  ,ma-terd  ,x
+may,might,might,poder / permiso,mei  ,mait  ,x
+mean,meant,meant,significar,miin  ,ment  ,x
+measure,measured,measured,medir,me-zher  ,me-zherd  ,x
+meet,met,met,conocer,miit  ,met  ,x
+mention,mentioned,mentioned,mencionar,men-shen  ,men-shond  ,x
+miss,missed,missed,extranar / perder,mis  ,mist  ,x
+mistake,mistook,mistaken,equivocarse,mis-teik  ,mis-tuk  ,x
+mix,mixed,mixed,mezclar,miks  ,mikst  ,x
+move,moved,moved,mover,muv  ,muuvd  ,x
+must,had to,had to,deber,must  ,jad tu  ,x
+name,named,named,nombrar,neim  ,neimd  ,x
+need,needed,needed,necesitar,niid  ,niid-ed  ,x
+negotiate,negotiated,negotiated,negociar,ne-go-shei  ,ne-go-shei-ted  ,x
+note,noted,noted,anotar,nout  ,nout-ed  ,x
+notice,noticed,noticed,notar,no-tis  ,no-tist  ,x
+obtain,obtained,obtained,obtener,ob-tein  ,ob-teind  ,x
+occur,occurred,occurred,ocurrir,o-ker  ,o-kerrd  ,x
+offer,offered,offered,ofrecer,o-fer  ,o-ferd  ,x
+open,opened,opened,abrir,o-pen  ,o-pend  ,x
+operate,operated,operated,operar,o-pe-reit  ,o-pe-rei-ted  ,x
+order,ordered,ordered,ordenar,or-der  ,or-derd  ,x
+organize,organized,organized,organizar,or-ga-naiz  ,or-ga-naizd  ,x
+ought,ought,ought,deber,ot  ,x,x
+overcome,overcame,overcome,superar,o-ver-kom  ,o-ver-keim  ,x
+owe,owed,owed,deber (dinero),ou  ,oud  ,x
+own,owned,owned,poseer,oun  ,ound  ,x
+paint,painted,painted,pintar,peint  ,pein-ted  ,x
+participate,participated,participated,participar,par-ti-si-peit  ,par-ti-si-pei-ted  ,x
+pass,passed,passed,pasar,pas  ,past  ,x
+pay,paid,paid,pagar,pei  ,peid  ,x
+perform,performed,performed,realizar,per-form  ,per-formd  ,x
+permit,permitted,permitted,permitir,per-mit  ,per-mi-ted  ,x
+pick,picked,picked,recoger,pik  ,pikt  ,x
+place,placed,placed,colocar,pleis  ,pleist  ,x
+plan,planned,planned,planear,plan  ,pland  ,x
+play,played,played,jugar,plei  ,pleid  ,x
+point,pointed,pointed,senalar,point  ,point-ed  ,x
+possess,possessed,possessed,poseer,po-ses  ,po-sest  ,x
+post,posted,posted,publicar,poust  ,poust-ed  ,x
+pour,poured,poured,verter,por  ,pord  ,x
+practice,practiced,practiced,practicar,prak-tis  ,prak-tist  ,x
+predict,predicted,predicted,predecir,pre-dikt  ,pre-dik-ted  ,x
+prefer,preferred,preferred,preferir,pre-fer  ,pre-ferd  ,x
+prepare,prepared,prepared,preparar,pre-per  ,pre-perd  ,x
+present,presented,presented,presentar,pre-sent  ,pre-sent-ed  ,x
+press,pressed,pressed,presionar,pres  ,prest  ,x
+prevent,prevented,prevented,prevenir,pre-vent  ,pre-vent-ed  ,x
+print,printed,printed,imprimir,print  ,print-ed  ,x
+produce,produced,produced,producir,pro-diuz  ,pro-dusd  ,x
+promise,promised,promised,prometer,pro-mis  ,pro-mist  ,x
+promote,promoted,promoted,promover,pro-mout  ,pro-moud-ed  ,x
+protect,protected,protected,proteger,pro-tect  ,pro-tek-ted  ,x
+prove,proved,proven,probar,pruv  ,pruvd  ,x
+provide,provided,provided,proporcionar,pro-vai-d  ,pro-vai-ded  ,x
+publish,published,published,publicar,pab-lish  ,pab-lisht  ,x
+pull,pulled,pulled,tirar / jalar,pul  ,puld  ,x
+push,pushed,pushed,empujar / presionar,push  ,pusht  ,x
+put,put,put,poner,put  ,put  ,x
+qualify,qualified,qualified,calificar,kua-li-fai  ,kua-li-faid  ,x
+question,questioned,questioned,cuestionar,kue-schen  ,kue-schon-d  ,x
+quit,quit,quit,abandonar,kwit  ,kwit  ,x
+raise,raised,raised,elevar,reis  ,reisd  ,x
+read,read,read,leer,riid  ,red  ,x
+realize,realized,realized,darse cuenta,ri-a-laiz  ,ri-a-laizd  ,x
+receive,received,received,recibir,re-siv  ,re-sivd  ,x
+recognize,recognized,recognized,reconocer,re-ko-naiz  ,re-ko-naizd  ,x
+recommend,recommended,recommended,recomendar,re-ko-men  ,re-ko-men-ded  ,x
+record,recorded,recorded,grabar,re-kord  ,re-korded  ,x
+reduce,reduced,reduced,reducir,re-diús  ,re-diust  ,x
+refer,referred,referred,referir,re-fer  ,re-ferrd  ,x
+reflect,reflected,reflected,reflejar,re-flekt  ,re-flek-ted  ,x
+refuse,refused,refused,rechazar,re-fius  ,re-fiuzd  ,x
+regard,regarded,regarded,considerar,re-gard  ,re-gardd  ,x
+regret,regretted,regretted,lamentar,re-gret  ,re-gret-ted  ,x
+relate,related,related,relacionar,re-leit  ,re-lei-ted  ,x
+relax,relaxed,relaxed,relajarse,re-laks  ,re-lakst  ,x
+release,released,released,liberar,re-liis  ,re-liisd  ,x
+rely,relied,relied,confiar,re-lai  ,re-laid  ,x
+remain,remained,remained,permanecer,re-mein  ,re-meind  ,x
+remember,remembered,remembered,recordar,re-mem-ber  ,re-mem-berd  ,
+remove,removed,removed,quitar,re-muv  ,re-muvd  ,x
+repair,repaired,repaired,reparar,re-per  ,re-perd  ,x
+repeat,repeated,repeated,repetir,re-piit  ,re-piit-ed  ,x
+replace,replaced,replaced,reemplazar,re-pleis  ,re-pleist  ,x
+reply,replied,replied,responder,re-plai  ,re-plaid  ,x
+report,reported,reported,informar,re-port  ,re-port-ed  ,x
+represent,represented,represented,representar,re-pre-sent  ,re-pre-sent-ed  ,x
+request,requested,requested,solicitar,re-kuest  ,re-kuest-ed  ,x
+require,required,required,requerir,re-kwai-er  ,re-kwai-erd  ,x
+research,researched,researched,investigar,ri-serch  ,ri-sercht  ,x
+reserve,reserved,reserved,reservar,re-serv  ,re-ser-ved  ,x
+resign,resigned,resigned,renunciar,re-sain  ,re-saind  ,x
+resist,resisted,resisted,resistir,re-sist  ,re-sist-ed  ,x
+resolve,resolved,resolved,resolver,re-solv  ,re-solvd  ,x
+respect,respected,respected,respetar,re-spekt  ,re-spek-ted  ,x
+respond,responded,responded,responder,re-spond  ,re-sponded  ,x
+rest,rested,rested,descansar,rest  ,rest-ed  ,x

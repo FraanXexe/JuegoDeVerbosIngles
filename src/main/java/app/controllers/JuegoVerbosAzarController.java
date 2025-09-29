@@ -43,6 +43,7 @@ public class JuegoVerbosAzarController implements Initializable {
     // Elementos para la configuración inicial
     @FXML private TextField tfVerbosAJugar;
     @FXML private Button btnAceptarVerbos;
+    @FXML private Button btnRangoVerbos; // NUEVO BOTÓN
     @FXML private Label lblProgreso;
 
     // Botón para ver verbos a estudiar (se agrega dinámicamente)
@@ -53,14 +54,18 @@ public class JuegoVerbosAzarController implements Initializable {
     private List<Verbo> verbosParaJugar;
     private List<Verbo> verbosSegundaOportunidad;
     private List<String> verbosRendidos;
-    // NUEVO: Para evitar repeticiones
     private Set<String> verbosYaJugados;
+
+    // NUEVAS VARIABLES para manejar rangos
+    private int rangoMinimo = 1;
+    private int rangoMaximo = -1; // -1 significa usar toda la lista
+    private boolean usandoRango = false;
 
     private Verbo verboActual;
     private int verbosCompletados = 0;
     private int totalVerbosJuego = 0;
     private int verbosJugados = 0;
-    private int currentFieldIndex = 0; // 0=infinitive, 1=simplePast, 2=pastParticiple
+    private int currentFieldIndex = 0;
     private List<TextField> campos;
     private boolean esSegundoIntento = false;
 
@@ -70,7 +75,7 @@ public class JuegoVerbosAzarController implements Initializable {
         verbosParaJugar = new ArrayList<>();
         verbosSegundaOportunidad = new ArrayList<>();
         verbosRendidos = new ArrayList<>();
-        verbosYaJugados = new HashSet<>(); // NUEVO
+        verbosYaJugados = new HashSet<>();
 
         initializeVerbos();
         setupEventHandlers();
@@ -87,6 +92,7 @@ public class JuegoVerbosAzarController implements Initializable {
             return;
         }
 
+        rangoMaximo = verbosOriginales.size(); // Establecer el máximo inicial
         totalVerbosJuego = verbosOriginales.size();
         verbosParaJugar = new ArrayList<>(verbosOriginales);
         Collections.shuffle(verbosParaJugar);
@@ -94,6 +100,331 @@ public class JuegoVerbosAzarController implements Initializable {
         if (tfVerbosAJugar != null) {
             tfVerbosAJugar.setText(String.valueOf(totalVerbosJuego));
             configurarCampoVerbosAJugar();
+        }
+
+        // CONFIGURAR el nuevo botón de rango
+        if (btnRangoVerbos != null) {
+            btnRangoVerbos.setOnAction(e -> toggleRangoVerbos());
+            actualizarEstadoInterfazRango(); // Establecer estado inicial
+        }
+    }
+
+    // NUEVA FUNCIÓN: Alternar entre mostrar rango y cancelar rango
+    private void toggleRangoVerbos() {
+        if (usandoRango) {
+            cancelarRango();
+        } else {
+            mostrarVentanaRangoVerbos();
+        }
+    }
+
+    // NUEVA FUNCIÓN: Cancelar el rango y reiniciar todo
+    private void cancelarRango() {
+        // Resetear variables de rango
+        rangoMinimo = 1;
+        rangoMaximo = verbosOriginales.size();
+        usandoRango = false;
+
+        // Reiniciar completamente el juego (como si se abriera de nuevo)
+        verbosCompletados = 0;
+        verbosJugados = 0; // CAMBIO: Asegurar que se resetea a 0
+        verbosRendidos.clear();
+        verbosSegundaOportunidad.clear();
+        verbosYaJugados.clear();
+
+        // Restaurar lista completa de verbos
+        totalVerbosJuego = verbosOriginales.size();
+        verbosParaJugar = new ArrayList<>(verbosOriginales);
+        Collections.shuffle(verbosParaJugar);
+
+        // Restaurar campo de verbos a jugar
+        if (tfVerbosAJugar != null) {
+            tfVerbosAJugar.setText(String.valueOf(totalVerbosJuego));
+        }
+
+        // Limpiar la interfaz de juego
+        limpiarCampos();
+        lblSpanish.setText("");
+        lblSecondChance.setText("");
+        btnEnter.setDisable(true);
+
+        // Restaurar visibilidad de elementos si estaba en modo fin de juego
+        for (TextField campo : campos) {
+            campo.setVisible(true);
+        }
+        btnRendirse.setVisible(true);
+        btnRendirse.setManaged(true);
+        if (lblPronInfinitive.getParent() != null) {
+            lblPronInfinitive.getParent().setVisible(true);
+        }
+        if (btnVerVerbosEstudiar != null) {
+            btnVerVerbosEstudiar.setVisible(false);
+        }
+
+        // Actualizar interfaz
+        actualizarEstadoInterfazRango();
+        actualizarContadores();
+
+        lblMessage.setText("Rango cancelado. Jugando con todos los verbos (" + verbosOriginales.size() + "). ¡Empezamos!");
+
+        // CAMBIO: SÍ iniciar juego automáticamente con todos los verbos
+        Platform.runLater(() -> {
+            iniciarJuego();
+        });
+
+        System.out.println("DEBUG: Rango cancelado. Iniciando juego con todos los verbos: " + verbosOriginales.size());
+    }
+
+    // NUEVA FUNCIÓN: Actualizar el estado visual de la interfaz según si se usa rango o no
+    private void actualizarEstadoInterfazRango() {
+        if (usandoRango) {
+            // Modo rango activo
+            btnRangoVerbos.setText("Cancelar Rango");
+            btnRangoVerbos.setStyle("-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-weight: bold;");
+
+            // Deshabilitar campos de selección manual
+            tfVerbosAJugar.setDisable(true);
+            btnAceptarVerbos.setDisable(true);
+
+            // Estilo visual para campos deshabilitados
+            tfVerbosAJugar.setStyle("-fx-background-color: #f5f5f5; -fx-opacity: 0.6;");
+            btnAceptarVerbos.setStyle("-fx-background-color: #bdbdbd; -fx-text-fill: #757575; -fx-opacity: 0.6;");
+
+        } else {
+            // Modo selección manual activo
+            btnRangoVerbos.setText("Rango de verbos");
+            btnRangoVerbos.setStyle("-fx-background-color: #ff9800; -fx-text-fill: white; -fx-font-weight: bold;");
+
+            // Habilitar campos de selección manual
+            tfVerbosAJugar.setDisable(false);
+            btnAceptarVerbos.setDisable(false);
+
+            // Restaurar estilo normal
+            tfVerbosAJugar.setStyle("");
+            btnAceptarVerbos.setStyle("");
+        }
+    }
+    // FUNCIÓN para mostrar la ventana de selección de rango
+    private void mostrarVentanaRangoVerbos() {
+        Stage ventanaRango = new Stage();
+        ventanaRango.setTitle("Seleccionar Rango de Verbos");
+        ventanaRango.initModality(Modality.APPLICATION_MODAL);
+
+        VBox contenedor = new VBox(15);
+        contenedor.setPadding(new Insets(25));
+        contenedor.setAlignment(Pos.CENTER);
+
+        Label titulo = new Label("SELECCIONAR RANGO DE VERBOS");
+        titulo.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1976d2;");
+
+        Label infoActual = new Label("Actualmente tienes " + verbosOriginales.size() + " verbos en total");
+        infoActual.setStyle("-fx-font-size: 14px; -fx-text-fill: #666;");
+
+        // Campos para rango mínimo
+        HBox contenedorMinimo = new HBox(10);
+        contenedorMinimo.setAlignment(Pos.CENTER);
+        Label lblMinimo = new Label("Rango mínimo:");
+        lblMinimo.setStyle("-fx-font-weight: bold;");
+        TextField tfRangoMinimo = new TextField();
+        tfRangoMinimo.setPromptText("1");
+        tfRangoMinimo.setPrefWidth(80);
+        tfRangoMinimo.setText(String.valueOf(rangoMinimo));
+        contenedorMinimo.getChildren().addAll(lblMinimo, tfRangoMinimo);
+
+        // Campos para rango máximo
+        HBox contenedorMaximo = new HBox(10);
+        contenedorMaximo.setAlignment(Pos.CENTER);
+        Label lblMaximo = new Label("Rango máximo:");
+        lblMaximo.setStyle("-fx-font-weight: bold;");
+        TextField tfRangoMaximo = new TextField();
+        tfRangoMaximo.setPromptText(String.valueOf(verbosOriginales.size()));
+        tfRangoMaximo.setPrefWidth(80);
+        tfRangoMaximo.setText(String.valueOf(rangoMaximo));
+        contenedorMaximo.getChildren().addAll(lblMaximo, tfRangoMaximo);
+
+        // Label para mostrar información del rango
+        Label lblInfoRango = new Label("");
+        lblInfoRango.setStyle("-fx-text-fill: #666; -fx-font-size: 12px;");
+
+        // VALIDACIÓN en tiempo real para los campos
+        configurarValidacionRango(tfRangoMinimo, tfRangoMaximo, lblInfoRango);
+
+        // Botones
+        HBox contenedorBotones = new HBox(15);
+        contenedorBotones.setAlignment(Pos.CENTER);
+
+        Button btnAceptar = new Button("Aceptar");
+        btnAceptar.setStyle("-fx-background-color: #4caf50; -fx-text-fill: white; -fx-font-weight: bold;");
+        btnAceptar.setOnAction(e -> {
+            if (aplicarRangoVerbos(tfRangoMinimo, tfRangoMaximo)) {
+                ventanaRango.close();
+            }
+        });
+
+        Button btnCancelar = new Button("Cancelar");
+        btnCancelar.setStyle("-fx-background-color: #f44336; -fx-text-fill: white;");
+        btnCancelar.setOnAction(e -> ventanaRango.close());
+
+        Button btnUsarTodos = new Button("Usar todos los verbos");
+        btnUsarTodos.setStyle("-fx-background-color: #ff9800; -fx-text-fill: white;");
+        btnUsarTodos.setOnAction(e -> {
+            cancelarRango(); // Usar la nueva función
+            ventanaRango.close();
+        });
+
+        contenedorBotones.getChildren().addAll(btnAceptar, btnCancelar, btnUsarTodos);
+
+        contenedor.getChildren().addAll(titulo, infoActual, contenedorMinimo, contenedorMaximo, lblInfoRango, contenedorBotones);
+
+        Scene escena = new Scene(contenedor, 400, 300);
+        ventanaRango.setScene(escena);
+        ventanaRango.showAndWait();
+    }
+
+    // NUEVA FUNCIÓN para configurar validación en tiempo real
+    private void configurarValidacionRango(TextField tfMinimo, TextField tfMaximo, Label lblInfo) {
+        // Validación para campo mínimo
+        tfMinimo.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (!newValue.matches("\\d*")) {
+                tfMinimo.setText(newValue.replaceAll("[^\\d]", ""));
+                return;
+            }
+
+            try {
+                if (!newValue.isEmpty()) {
+                    int valor = Integer.parseInt(newValue);
+                    if (valor < 1) {
+                        tfMinimo.setText("1");
+                    } else if (valor > verbosOriginales.size()) {
+                        tfMinimo.setText(String.valueOf(verbosOriginales.size()));
+                    }
+                }
+                actualizarInfoRango(tfMinimo, tfMaximo, lblInfo);
+            } catch (NumberFormatException e) {
+                // Campo vacío o inválido
+            }
+        });
+
+        // Validación para campo máximo
+        tfMaximo.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (!newValue.matches("\\d*")) {
+                tfMaximo.setText(newValue.replaceAll("[^\\d]", ""));
+                return;
+            }
+
+            try {
+                if (!newValue.isEmpty()) {
+                    int valor = Integer.parseInt(newValue);
+                    if (valor < 1) {
+                        tfMaximo.setText("1");
+                    } else if (valor > verbosOriginales.size()) {
+                        tfMaximo.setText(String.valueOf(verbosOriginales.size()));
+                    }
+                }
+                actualizarInfoRango(tfMinimo, tfMaximo, lblInfo);
+            } catch (NumberFormatException e) {
+                // Campo vacío o inválido
+            }
+        });
+
+        // Mostrar información inicial
+        actualizarInfoRango(tfMinimo, tfMaximo, lblInfo);
+    }
+
+    // NUEVA FUNCIÓN para actualizar información del rango
+    private void actualizarInfoRango(TextField tfMinimo, TextField tfMaximo, Label lblInfo) {
+        try {
+            String textoMin = tfMinimo.getText();
+            String textoMax = tfMaximo.getText();
+
+            if (textoMin.isEmpty() || textoMax.isEmpty()) {
+                lblInfo.setText("Por favor completa ambos campos");
+                return;
+            }
+
+            int min = Integer.parseInt(textoMin);
+            int max = Integer.parseInt(textoMax);
+
+            if (min > max) {
+                lblInfo.setText("⚠️ El rango mínimo no puede ser mayor que el máximo");
+                lblInfo.setStyle("-fx-text-fill: #f44336; -fx-font-size: 12px;");
+            } else {
+                int cantidadVerbos = max - min + 1;
+                lblInfo.setText("✓ Se usarán " + cantidadVerbos + " verbos (del " + min + " al " + max + ")");
+                lblInfo.setStyle("-fx-text-fill: #4caf50; -fx-font-size: 12px;");
+            }
+        } catch (NumberFormatException e) {
+            lblInfo.setText("Por favor ingresa números válidos");
+            lblInfo.setStyle("-fx-text-fill: #f44336; -fx-font-size: 12px;");
+        }
+    }
+
+    // NUEVA FUNCIÓN para aplicar el rango seleccionado
+    private boolean aplicarRangoVerbos(TextField tfMinimo, TextField tfMaximo) {
+        try {
+            String textoMin = tfMinimo.getText();
+            String textoMax = tfMaximo.getText();
+
+            if (textoMin.isEmpty() || textoMax.isEmpty()) {
+                mostrarError("Campos incompletos", "Por favor completa ambos campos del rango.");
+                return false;
+            }
+
+            int min = Integer.parseInt(textoMin);
+            int max = Integer.parseInt(textoMax);
+
+            if (min > max) {
+                mostrarError("Rango inválido", "El rango mínimo no puede ser mayor que el máximo.");
+                return false;
+            }
+
+            if (min < 1 || max > verbosOriginales.size()) {
+                mostrarError("Rango fuera de límites",
+                        "El rango debe estar entre 1 y " + verbosOriginales.size());
+                return false;
+            }
+
+            // Aplicar el rango
+            rangoMinimo = min;
+            rangoMaximo = max;
+            usandoRango = true;
+
+            // Crear nueva lista con el rango seleccionado
+            List<Verbo> verbosEnRango = new ArrayList<>(
+                    verbosOriginales.subList(min - 1, max) // -1 porque las listas empiezan en 0
+            );
+
+            totalVerbosJuego = verbosEnRango.size();
+            verbosParaJugar = new ArrayList<>(verbosEnRango);
+            Collections.shuffle(verbosParaJugar);
+
+            // Actualizar el campo de cantidad de verbos
+            if (tfVerbosAJugar != null) {
+                tfVerbosAJugar.setText(String.valueOf(totalVerbosJuego));
+            }
+
+            // Limpiar todo para reiniciar correctamente
+            verbosCompletados = 0;
+            verbosJugados = 0;
+            verbosRendidos.clear();
+            verbosSegundaOportunidad.clear();
+            verbosYaJugados.clear();
+
+            actualizarEstadoInterfazRango(); // NUEVO: Actualizar interfaz
+            actualizarContadores();
+            lblMessage.setText("Configuración actualizada: usando verbos del " + min + " al " + max + " (" + totalVerbosJuego + " verbos total)");
+
+            // NUEVO: Iniciar el primer verbo después de aplicar rango
+            Platform.runLater(() -> {
+                iniciarJuego();
+            });
+
+            System.out.println("DEBUG: Configurado rango " + min + "-" + max + ". Lista tiene: " + verbosParaJugar.size() + " verbos");
+            return true;
+
+        } catch (NumberFormatException e) {
+            mostrarError("Números inválidos", "Por favor ingresa números válidos en ambos campos.");
+            return false;
         }
     }
 
@@ -104,10 +435,14 @@ public class JuegoVerbosAzarController implements Initializable {
             }
             try {
                 int valor = Integer.parseInt(tfVerbosAJugar.getText());
+
+                // Si estamos usando rango, el máximo es la cantidad de verbos en el rango
+                int maxPermitido = usandoRango ? (rangoMaximo - rangoMinimo + 1) : verbosOriginales.size();
+
                 if (valor < 1) {
                     tfVerbosAJugar.setText("1");
-                } else if (valor > verbosOriginales.size()) {
-                    tfVerbosAJugar.setText(String.valueOf(verbosOriginales.size()));
+                } else if (valor > maxPermitido) {
+                    tfVerbosAJugar.setText(String.valueOf(maxPermitido));
                 }
             } catch (NumberFormatException e) {
                 // Campo vacío, no hacer nada
@@ -122,22 +457,54 @@ public class JuegoVerbosAzarController implements Initializable {
     private void aplicarNuevaCantidadVerbos() {
         try {
             int nuevaCantidad = Integer.parseInt(tfVerbosAJugar.getText());
-            if (nuevaCantidad >= 1 && nuevaCantidad <= verbosOriginales.size()) {
+
+            // Obtener la lista base según si estamos usando rango o no
+            List<Verbo> listaBase;
+            if (usandoRango) {
+                listaBase = new ArrayList<>(verbosOriginales.subList(rangoMinimo - 1, rangoMaximo));
+                if (nuevaCantidad > listaBase.size()) {
+                    nuevaCantidad = listaBase.size();
+                    tfVerbosAJugar.setText(String.valueOf(nuevaCantidad));
+                }
+            } else {
+                listaBase = new ArrayList<>(verbosOriginales);
+                if (nuevaCantidad > listaBase.size()) {
+                    nuevaCantidad = listaBase.size();
+                    tfVerbosAJugar.setText(String.valueOf(nuevaCantidad));
+                }
+            }
+
+            if (nuevaCantidad >= 1) {
                 totalVerbosJuego = nuevaCantidad;
 
-                List<Verbo> todosVerbos = new ArrayList<>(verbosOriginales);
-                Collections.shuffle(todosVerbos);
-                verbosParaJugar = new ArrayList<>(todosVerbos.subList(0, nuevaCantidad));
+                Collections.shuffle(listaBase);
+                verbosParaJugar = new ArrayList<>(listaBase.subList(0, nuevaCantidad));
 
                 // LIMPIAR todo para reiniciar correctamente
                 verbosCompletados = 0;
-                verbosJugados = 0;
+                verbosJugados = 0; // CAMBIO: Resetear a 0 en lugar de dejar como estaba
                 verbosRendidos.clear();
                 verbosSegundaOportunidad.clear();
-                verbosYaJugados.clear(); // NUEVO
+                verbosYaJugados.clear();
+
+                // NUEVO: Limpiar la interfaz visual
+                limpiarCampos();
+                lblSpanish.setText("");
+                lblSecondChance.setText("");
+                btnEnter.setDisable(true);
 
                 actualizarContadores();
-                lblMessage.setText("Configuración actualizada: " + nuevaCantidad + " verbos para jugar.");
+
+                String mensaje = "Configuración actualizada: " + nuevaCantidad + " verbos para jugar";
+                if (usandoRango) {
+                    mensaje += " (del rango " + rangoMinimo + "-" + rangoMaximo + ")";
+                }
+                lblMessage.setText(mensaje + ". ¡Listo para empezar!");
+
+                // NUEVO: Iniciar el primer verbo después de configurar
+                Platform.runLater(() -> {
+                    iniciarJuego();
+                });
 
                 System.out.println("DEBUG: Configurados " + nuevaCantidad + " verbos. Lista tiene: " + verbosParaJugar.size());
             }
@@ -310,6 +677,7 @@ public class JuegoVerbosAzarController implements Initializable {
     }
 
     private void iniciarJuego() {
+        // CAMBIO: Solo incrementar verbosJugados si realmente vamos a mostrar un verbo
         if (verbosOriginales.isEmpty()) {
             lblMessage.setText("No hay verbos cargados. Verifica el archivo CSV.");
             return;
@@ -317,22 +685,21 @@ public class JuegoVerbosAzarController implements Initializable {
 
         System.out.println("DEBUG - Verbos para jugar: " + verbosParaJugar.size() +
                 ", Segunda oportunidad: " + verbosSegundaOportunidad.size() +
-                ", Ya jugados: " + verbosYaJugados.size());
+                ", Ya jugados: " + verbosYaJugados.size() +
+                ", Verbos jugados: " + verbosJugados);
 
-        // VERIFICAR si ya se jugaron todos los verbos principales
+        // CAMBIO: Verificar condiciones de finalización ANTES de incrementar
         if (verbosJugados >= totalVerbosJuego && verbosSegundaOportunidad.isEmpty()) {
             finalizarJuego();
             return;
         }
 
-        // Elegir verbo - SOLO segunda oportunidad si no hemos terminado los principales
         if (!verbosSegundaOportunidad.isEmpty() && verbosJugados >= totalVerbosJuego) {
-            // Solo segundas oportunidades cuando ya terminamos los principales
             verboActual = verbosSegundaOportunidad.remove(0);
             esSegundoIntento = true;
             lblSecondChance.setText("Segundo intento");
+            verbosJugados++; // Incrementar aquí también para segunda oportunidad
         } else if (!verbosParaJugar.isEmpty() && verbosJugados < totalVerbosJuego) {
-            // VERIFICAR que el verbo no haya sido jugado ya
             Verbo candidato = null;
             boolean encontrado = false;
 
@@ -346,16 +713,16 @@ public class JuegoVerbosAzarController implements Initializable {
             }
 
             if (!encontrado) {
-                // Si todos los verbos restantes ya fueron jugados, finalizar
                 finalizarJuego();
                 return;
             }
 
             verboActual = candidato;
-            verbosYaJugados.add(verboActual.spanish); // MARCAR como jugado
+            verbosYaJugados.add(verboActual.spanish);
             esSegundoIntento = false;
             lblSecondChance.setText("");
-            verbosJugados++; // INCREMENTAR solo para verbos principales
+            verbosJugados++; // Incrementar aquí para verbos normales
+
         } else {
             finalizarJuego();
             return;
@@ -368,7 +735,6 @@ public class JuegoVerbosAzarController implements Initializable {
         btnEnter.setDisable(true);
         lblMessage.setText("");
 
-        // ACTUALIZAR CONTADORES DESPUÉS de seleccionar el verbo pero ANTES de incrementar
         actualizarContadores();
 
         Platform.runLater(() -> {
@@ -498,7 +864,6 @@ public class JuegoVerbosAzarController implements Initializable {
     private void actualizarContadores() {
         int porEstudiar = verbosRendidos.size();
 
-        // USAR verbosJugados para mostrar el progreso correctamente
         if (lblProgreso != null) {
             lblProgreso.setText("Verbos " + verbosJugados + "/" + totalVerbosJuego);
         }
@@ -513,36 +878,28 @@ public class JuegoVerbosAzarController implements Initializable {
         String mensaje = "¡Juego completado! " + verbosCompletados + " verbos acertados.";
         lblMessage.setText(mensaje);
 
-        // LIMPIAR la etiqueta de "Segundo intento"
         lblSecondChance.setText("");
 
-        // Cambiar botones
         btnEnter.setText("Volver a jugar");
         btnEnter.setDisable(false);
         btnEnter.setOnAction(e -> reiniciarJuego());
 
-        // CORRECCIÓN: Usar setManaged(false) para que no ocupe espacio
         btnRendirse.setVisible(false);
         btnRendirse.setManaged(false);
 
-        // Crear y mostrar botón "Ver verbos a estudiar" SOLO si hay verbos rendidos
         if (!verbosRendidos.isEmpty()) {
             crearBotonVerVerbosEstudiar();
         }
 
-        // Ocultar campos de entrada
         for (TextField campo : campos) {
             campo.setVisible(false);
         }
 
-        // Ocultar tabla de pronunciaciones
         if (lblPronInfinitive.getParent() != null) {
             lblPronInfinitive.getParent().setVisible(false);
         }
 
-        // TEXTO CENTRADO para el final del juego
-        lblSpanish.setText("¡Completado!");
-        // Remover la configuración de alignment CSS ya que el FXML lo maneja
+        lblSpanish.setText("¡FIN!");
         lblSpanish.setStyle("-fx-font-weight: bold; -fx-text-fill: #2e7d32; -fx-font-size: 20px;");
 
         if (lblProgreso != null) {
@@ -556,20 +913,16 @@ public class JuegoVerbosAzarController implements Initializable {
             btnVerVerbosEstudiar.setStyle("-fx-background-color: #d32f2f; -fx-text-fill: white; -fx-font-weight: bold;");
             btnVerVerbosEstudiar.setOnAction(e -> mostrarVentanaVerbosEstudiar());
 
-            // Agregar el botón al layout principal (VBox) - CENTRADO
             if (lblMessage.getParent() instanceof VBox) {
                 VBox parent = (VBox) lblMessage.getParent();
-                // Crear un HBox para centrar el botón
                 HBox contenedorBoton = new HBox();
                 contenedorBoton.setAlignment(Pos.CENTER);
                 contenedorBoton.getChildren().add(btnVerVerbosEstudiar);
 
-                // Insertar el contenedor después de los otros botones
                 int indexBotones = -1;
                 for (int i = 0; i < parent.getChildren().size(); i++) {
                     if (parent.getChildren().get(i) instanceof HBox) {
                         HBox hbox = (HBox) parent.getChildren().get(i);
-                        // Buscar el HBox que contiene los botones
                         if (hbox.getChildren().contains(btnEnter)) {
                             indexBotones = i;
                             break;
@@ -599,7 +952,6 @@ public class JuegoVerbosAzarController implements Initializable {
         Label titulo = new Label("VERBOS QUE NECESITAS ESTUDIAR (" + verbosRendidos.size() + ")");
         titulo.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #d32f2f;");
 
-        // Crear tabla con los verbos
         GridPane tablaVerbos = new GridPane();
         tablaVerbos.setHgap(20);
         tablaVerbos.setVgap(8);
@@ -620,10 +972,8 @@ public class JuegoVerbosAzarController implements Initializable {
         tablaVerbos.add(headerSimplePast, 2, 0);
         tablaVerbos.add(headerPastParticiple, 3, 0);
 
-        // Agregar los verbos rendidos
         int fila = 1;
         for (String verboEspanol : verbosRendidos) {
-            // Buscar el verbo completo en verbosOriginales
             Verbo verboCompleto = null;
             for (Verbo v : verbosOriginales) {
                 if (v.spanish.equals(verboEspanol)) {
@@ -649,7 +999,6 @@ public class JuegoVerbosAzarController implements Initializable {
             }
         }
 
-        // ScrollPane para manejar muchos verbos
         ScrollPane scrollPane = new ScrollPane(tablaVerbos);
         scrollPane.setFitToWidth(true);
         scrollPane.setPrefHeight(400);
@@ -666,48 +1015,62 @@ public class JuegoVerbosAzarController implements Initializable {
     }
 
     private void reiniciarJuego() {
-        // Ocultar botón de verbos a estudiar si existe
         if (btnVerVerbosEstudiar != null) {
             btnVerVerbosEstudiar.setVisible(false);
         }
 
-        // Restaurar visibilidad de campos
         for (TextField campo : campos) {
             campo.setVisible(true);
         }
 
-        // CORRECCIÓN: Restaurar both visible y managed
         btnRendirse.setVisible(true);
         btnRendirse.setManaged(true);
 
-        // Mostrar la tabla de pronunciaciones nuevamente
         if (lblPronInfinitive.getParent() != null) {
             lblPronInfinitive.getParent().setVisible(true);
         }
 
-        // Reiniciar contadores y listas
         verbosCompletados = 0;
         verbosJugados = 0;
         verbosRendidos.clear();
         verbosSegundaOportunidad.clear();
-        verbosYaJugados.clear(); // NUEVO
+        verbosYaJugados.clear();
 
-        // Restaurar lista de verbos con la cantidad configurada
-        aplicarNuevaCantidadVerbos();
+        // MODIFICACIÓN: Al reiniciar, mantener la configuración de rango si estaba activa
+        if (usandoRango) {
+            // Recrear la lista con el rango actual
+            List<Verbo> verbosEnRango = new ArrayList<>(
+                    verbosOriginales.subList(rangoMinimo - 1, rangoMaximo)
+            );
+            totalVerbosJuego = verbosEnRango.size();
+            verbosParaJugar = new ArrayList<>(verbosEnRango);
+            Collections.shuffle(verbosParaJugar);
 
-        // Limpiar campos y etiquetas
+            if (tfVerbosAJugar != null) {
+                tfVerbosAJugar.setText(String.valueOf(totalVerbosJuego));
+            }
+        } else {
+            aplicarNuevaCantidadVerbos();
+        }
+
+        // NUEVO: Asegurar que la interfaz esté en el estado correcto
+        actualizarEstadoInterfazRango();
+
         limpiarCampos();
         lblSpanish.setText("");
-        lblSpanish.setStyle("-fx-font-weight:bold; -fx-alignment: center;"); // Restaurar estilo original
+        lblSpanish.setStyle("-fx-font-weight:bold; -fx-alignment: center;");
         lblSecondChance.setText("");
-        lblMessage.setText("¡Nuevo juego iniciado!");
 
-        // Restaurar botón Enter
+        String mensajeReinicio = "¡Nuevo juego iniciado!";
+        if (usandoRango) {
+            mensajeReinicio += " (Usando rango " + rangoMinimo + "-" + rangoMaximo + ")";
+        }
+        lblMessage.setText(mensajeReinicio);
+
         btnEnter.setText("Enter (Avanzar si es correcto)");
         btnEnter.setOnAction(e -> avanzarSiguienteVerbo());
         btnEnter.setDisable(true);
 
-        // Iniciar nuevo juego
         iniciarJuego();
     }
 

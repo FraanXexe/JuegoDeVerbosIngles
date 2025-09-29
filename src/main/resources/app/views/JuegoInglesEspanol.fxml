@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="app.controllers.JuegoInglesEspanolController"
+      spacing="12" alignment="TOP_CENTER" style="-fx-padding: 16;">
+
+    <Label text="Juego — Inglés a Español" style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+
+    <!-- Configuración de verbos a jugar -->
+    <HBox spacing="10" alignment="CENTER">
+        <Label text="Verbos a jugar:" />
+        <TextField fx:id="tfVerbosAJugar" promptText="Cantidad" prefWidth="80" />
+        <Button fx:id="btnAceptarVerbos" text="Aceptar" />
+        <!-- Botón para rango de verbos -->
+        <Button fx:id="btnRangoVerbos" text="Rango de verbos"
+                style="-fx-background-color: #ff9800; -fx-text-fill: white; -fx-font-weight: bold;" />
+    </HBox>
+
+    <!-- Tabla principal de verbos -->
+    <GridPane hgap="20" vgap="12" alignment="CENTER">
+        <!-- Headers -->
+        <Label text="Verbo (inglés) + Pronunciación" GridPane.columnIndex="0" GridPane.rowIndex="0"
+               style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+        <Label text="Traducción en español" GridPane.columnIndex="1" GridPane.rowIndex="0"
+               style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+
+        <!-- Fila del verbo actual y campo de entrada -->
+        <!-- CORREGIDO: Ajustado el label para mostrar múltiples líneas (verbo + pronunciación) -->
+        <Label fx:id="lblEnglish" style="-fx-font-weight:bold; -fx-alignment: center; -fx-font-size: 16px; -fx-text-alignment: center;"
+               GridPane.columnIndex="0" GridPane.rowIndex="1" prefWidth="200" wrapText="true"/>
+
+        <TextField fx:id="tfSpanish" promptText="Escribe la traducción en español"
+                   GridPane.columnIndex="1" GridPane.rowIndex="1"
+                   prefWidth="250" maxWidth="300"/>
+    </GridPane>
+
+    <!-- Estado de segunda oportunidad -->
+    <Label fx:id="lblSecondChance" text=""
+           style="-fx-text-fill:#b36b00; -fx-font-weight:bold; -fx-font-size:14px;"/>
+
+    <!-- Botones principales -->
+    <HBox spacing="12" alignment="CENTER">
+        <Button fx:id="btnRendirse" text="Rendirse"
+                style="-fx-background-color: #f44336; -fx-text-fill: white;"/>
+        <Button fx:id="btnEnter" text="Enter (Avanzar si es correcto)"
+                style="-fx-background-color: #4caf50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <!-- Contadores y progreso -->
+    <HBox spacing="20" alignment="CENTER">
+        <Label fx:id="lblProgreso" text="Verbos 0/0"
+               style="-fx-font-weight:bold; -fx-text-fill:#1976d2; -fx-font-size: 14px;" />
+        <Label fx:id="lblCounters" text="Completados: 0    |    Por estudiar: 0"
+               style="-fx-font-size: 12px;"/>
+    </HBox>
+
+    <!-- Mensajes al usuario -->
+    <Label fx:id="lblMessage" text=""
+           style="-fx-text-fill:#333; -fx-font-size: 13px; -fx-text-alignment: center;"
+           wrapText="true" maxWidth="600"/>
+
+    <!-- Información de ayuda actualizada -->
+    <Label text="💡 Tip: Si hay múltiples traducciones válidas (ej: leave = salir/abandonar), escribe cualquiera de ellas. La pronunciación se muestra debajo del verbo en inglés."
+           style="-fx-text-fill:#666; -fx-font-size: 11px; -fx-font-style: italic;"
+           wrapText="true" maxWidth="520"/>
+    <Label text="💡 Tip: Si una palabra se escribe con Ñ omitala con N ejemplo: Soñar = Sonar"
+           style="-fx-text-fill:#666; -fx-font-size: 11px; -fx-font-style: italic;"
+           wrapText="true" maxWidth="520"/>
+</VBox>
